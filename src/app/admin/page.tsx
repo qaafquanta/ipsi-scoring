@@ -86,32 +86,32 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-3 sm:p-6">
       <Toaster position="top-center" richColors />
 
       <div className="max-w-4xl mx-auto">
-        <header className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+        <header className="mb-4 sm:mb-8">
+          <h1 className="text-xl sm:text-3xl font-bold text-gray-900 dark:text-white">
             Admin Panel
           </h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-1">
             Kelola pertandingan pencak silat
           </p>
         </header>
 
         {/* Create Match Form */}
-        <Card className="mb-8">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Plus className="w-5 h-5" />
+        <Card className="mb-4 sm:mb-8">
+          <CardHeader className="p-4 sm:p-6">
+            <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+              <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
               Buat Pertandingan Baru
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            <form onSubmit={handleCreateMatch} className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <CardContent className="p-4 sm:p-6 pt-0 sm:pt-0">
+            <form onSubmit={handleCreateMatch} className="space-y-3 sm:space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                 <div>
-                  <label className="block text-sm font-medium mb-2 text-red-600">
+                  <label className="block text-sm font-medium mb-1 sm:mb-2 text-red-600">
                     Sudut Merah
                   </label>
                   <input
@@ -119,11 +119,11 @@ export default function AdminPage() {
                     value={redCornerName}
                     onChange={(e) => setRedCornerName(e.target.value)}
                     placeholder="Nama fighter merah"
-                    className="w-full px-4 py-3 border-2 border-red-200 rounded-lg focus:border-red-500 focus:outline-none bg-white dark:bg-gray-800"
+                    className="w-full px-3 sm:px-4 py-2 sm:py-3 border-2 border-red-200 rounded-lg focus:border-red-500 focus:outline-none bg-white dark:bg-gray-800 text-sm sm:text-base"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2 text-blue-600">
+                  <label className="block text-sm font-medium mb-1 sm:mb-2 text-blue-600">
                     Sudut Biru
                   </label>
                   <input
@@ -131,11 +131,11 @@ export default function AdminPage() {
                     value={blueCornerName}
                     onChange={(e) => setBlueCornerName(e.target.value)}
                     placeholder="Nama fighter biru"
-                    className="w-full px-4 py-3 border-2 border-blue-200 rounded-lg focus:border-blue-500 focus:outline-none bg-white dark:bg-gray-800"
+                    className="w-full px-3 sm:px-4 py-2 sm:py-3 border-2 border-blue-200 rounded-lg focus:border-blue-500 focus:outline-none bg-white dark:bg-gray-800 text-sm sm:text-base"
                   />
                 </div>
               </div>
-              <Button type="submit" disabled={isCreating} className="w-full h-12">
+              <Button type="submit" disabled={isCreating} className="w-full h-10 sm:h-12 text-sm sm:text-base">
                 {isCreating ? "Membuat..." : "Buat Pertandingan"}
               </Button>
             </form>
@@ -144,18 +144,18 @@ export default function AdminPage() {
 
         {/* Matches List */}
         <Card>
-          <CardHeader>
-            <CardTitle>Pertandingan Berlangsung</CardTitle>
+          <CardHeader className="p-4 sm:p-6">
+            <CardTitle className="text-base sm:text-lg">Pertandingan Berlangsung</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-4 sm:p-6 pt-0 sm:pt-0">
             {loading ? (
-              <p className="text-center py-8 text-gray-500">Memuat...</p>
+              <p className="text-center py-6 sm:py-8 text-gray-500 text-sm sm:text-base">Memuat...</p>
             ) : matches.length === 0 ? (
-              <p className="text-center py-8 text-gray-500">
+              <p className="text-center py-6 sm:py-8 text-gray-500 text-sm sm:text-base">
                 Belum ada pertandingan
               </p>
             ) : (
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 {matches
                   .filter((m) => m.status === "ongoing")
                   .map((match) => (
@@ -186,26 +186,26 @@ function MatchCard({ match, onEnd, onDelete }: MatchCardProps) {
   const blueTotal = match.bluePunch + match.blueKick * 2;
 
   return (
-    <div className="border rounded-lg p-4 bg-white dark:bg-gray-800">
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-4">
+    <div className="border rounded-lg p-3 sm:p-4 bg-white dark:bg-gray-800">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0 mb-3 sm:mb-4">
+        <div className="flex items-center justify-center sm:justify-start gap-3 sm:gap-4">
           <div className="text-center">
-            <Badge variant="destructive" className="mb-1">
+            <Badge variant="destructive" className="mb-1 text-xs sm:text-sm">
               Merah
             </Badge>
-            <p className="font-bold">{match.redCornerName}</p>
-            <p className="text-2xl font-black text-red-600">{redTotal}</p>
+            <p className="font-bold text-sm sm:text-base">{match.redCornerName}</p>
+            <p className="text-xl sm:text-2xl font-black text-red-600">{redTotal}</p>
           </div>
-          <span className="text-xl font-bold text-gray-400">VS</span>
+          <span className="text-lg sm:text-xl font-bold text-gray-400">VS</span>
           <div className="text-center">
-            <Badge className="mb-1 bg-blue-600">Biru</Badge>
-            <p className="font-bold">{match.blueCornerName}</p>
-            <p className="text-2xl font-black text-blue-600">{blueTotal}</p>
+            <Badge className="mb-1 bg-blue-600 text-xs sm:text-sm">Biru</Badge>
+            <p className="font-bold text-sm sm:text-base">{match.blueCornerName}</p>
+            <p className="text-xl sm:text-2xl font-black text-blue-600">{blueTotal}</p>
           </div>
         </div>
 
-        <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={onEnd}>
+        <div className="flex gap-2 justify-center sm:justify-end">
+          <Button variant="outline" size="sm" onClick={onEnd} className="text-xs sm:text-sm">
             Akhiri
           </Button>
           <Button
@@ -213,28 +213,28 @@ function MatchCard({ match, onEnd, onDelete }: MatchCardProps) {
             size="sm"
             onClick={onDelete}
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="w-3 h-3 sm:w-4 sm:h-4" />
           </Button>
         </div>
       </div>
 
       {/* Navigation Links */}
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
         <Link href={`/juri/${match.id}`}>
-          <Button variant="outline" className="w-full h-12">
-            <Users className="w-4 h-4 mr-2" />
+          <Button variant="outline" className="w-full h-10 sm:h-12 text-xs sm:text-sm">
+            <Users className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
             Juri
           </Button>
         </Link>
         <Link href={`/dewan/${match.id}`}>
-          <Button variant="outline" className="w-full h-12">
-            <Shield className="w-4 h-4 mr-2" />
+          <Button variant="outline" className="w-full h-10 sm:h-12 text-xs sm:text-sm">
+            <Shield className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
             Dewan
           </Button>
         </Link>
         <Link href={`/display/${match.id}`}>
-          <Button variant="outline" className="w-full h-12">
-            <Tv className="w-4 h-4 mr-2" />
+          <Button variant="outline" className="w-full h-10 sm:h-12 text-xs sm:text-sm">
+            <Tv className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
             Display
           </Button>
         </Link>

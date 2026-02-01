@@ -186,26 +186,45 @@
 
 /* Large tablet-optimized buttons */
 .juri-button {
-  @apply min-h-[120px] text-2xl font-bold rounded-xl transition-all duration-150 active:scale-95;
+  @apply text-2xl font-bold rounded-xl transition-all duration-150 active:scale-95;
+}
+
+@media (max-width: 639px) {
+  .juri-button {
+    @apply text-xl rounded-lg;
+  }
 }
 
 .dewan-button {
-  @apply min-h-[80px] text-lg font-semibold rounded-lg transition-all duration-150 active:scale-95;
+  @apply font-semibold rounded-lg transition-all duration-150 active:scale-95;
 }
 
 /* TV Display optimized text */
 .tv-score {
-  font-size: clamp(4rem, 15vw, 12rem);
+  font-size: clamp(3rem, 15vw, 12rem);
   font-weight: 900;
   line-height: 1;
 }
 
 .tv-name {
-  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-size: clamp(1rem, 4vw, 3rem);
   font-weight: 700;
 }
 
 .tv-label {
-  font-size: clamp(1rem, 2.5vw, 2rem);
+  font-size: clamp(0.75rem, 2.5vw, 2rem);
   font-weight: 600;
 }
+
+@media (max-width: 639px) {
+  .tv-score {
+    font-size: clamp(2.5rem, 12vw, 6rem);
+  }
+  .tv-name {
+    font-size: clamp(0.875rem, 3vw, 1.5rem);
+  }
+  .tv-label {
+    font-size: clamp(0.625rem, 2vw, 1rem);
+  }
+}
+

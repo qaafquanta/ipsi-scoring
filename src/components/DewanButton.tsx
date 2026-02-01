@@ -41,25 +41,26 @@ export function DewanButton({
   const showVerifyButton = violationType === "jatuhan" && onRequestVerification;
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1.5 sm:gap-2">
       <button
         onClick={onClick}
         disabled={disabled}
         className={cn(
-          "dewan-button w-full flex items-center justify-between px-6",
+          "dewan-button w-full flex items-center justify-between px-3 sm:px-6",
           "text-white shadow-md border-2",
+          "min-h-[60px] sm:min-h-[80px] text-sm sm:text-lg",
           violationColors[violationType],
           disabled && "opacity-50 cursor-not-allowed"
         )}
       >
         <span className="font-bold">{violationLabels[violationType]}</span>
         {count !== undefined && limit !== undefined && (
-          <span className="text-2xl font-black">
+          <span className="text-xl sm:text-2xl font-black">
             {count}/{limit}
           </span>
         )}
         {count !== undefined && limit === undefined && (
-          <span className="text-2xl font-black">{count}</span>
+          <span className="text-xl sm:text-2xl font-black">{count}</span>
         )}
       </button>
 
@@ -68,8 +69,9 @@ export function DewanButton({
           onClick={onRequestVerification}
           disabled={disabled}
           className={cn(
-            "dewan-button w-full flex items-center justify-center px-6",
+            "dewan-button w-full flex items-center justify-center px-3 sm:px-6",
             "text-white shadow-md border-2",
+            "min-h-[60px] sm:min-h-[80px] text-sm sm:text-lg",
             isRed
               ? "bg-red-800 hover:bg-red-900 border-red-950"
               : "bg-blue-800 hover:bg-blue-900 border-blue-950",
@@ -82,3 +84,4 @@ export function DewanButton({
     </div>
   );
 }
+

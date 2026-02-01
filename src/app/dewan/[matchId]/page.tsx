@@ -111,17 +111,17 @@ export default function DewanPage({ params }: PageProps) {
       <Toaster position="top-center" richColors />
 
       {/* Header */}
-      <header className="p-4 border-b border-gray-800">
-        <div className="flex items-center gap-4">
+      <header className="p-2 sm:p-4 border-b border-gray-800">
+        <div className="flex items-center gap-2 sm:gap-4">
           <Link
             href="/admin"
-            className="p-2 hover:bg-gray-800 rounded-lg transition"
+            className="p-1.5 sm:p-2 hover:bg-gray-800 rounded-lg transition"
           >
-            <ArrowLeft className="w-6 h-6" />
+            <ArrowLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </Link>
           <div>
-            <h1 className="text-xl font-bold">Panel Dewan</h1>
-            <p className="text-gray-400 text-sm">
+            <h1 className="text-lg sm:text-xl font-bold">Panel Dewan</h1>
+            <p className="text-gray-400 text-xs sm:text-sm">
               {match.redCornerName} vs {match.blueCornerName}
             </p>
           </div>
@@ -130,18 +130,18 @@ export default function DewanPage({ params }: PageProps) {
 
       {/* Fall Verification Status */}
       {match.fallPendingVerification && (
-        <div className="mx-4 mt-4 p-4 bg-yellow-500/20 border border-yellow-500 rounded-lg animate-pulse">
-          <p className="text-center text-yellow-400 font-bold">
+        <div className="mx-2 sm:mx-4 mt-2 sm:mt-4 p-2 sm:p-4 bg-yellow-500/20 border border-yellow-500 rounded-lg animate-pulse">
+          <p className="text-center text-yellow-400 font-bold text-sm sm:text-base">
             Menunggu verifikasi jatuhan dari Juri...
           </p>
         </div>
       )}
 
       {/* Violation Panels */}
-      <div className="p-4 grid grid-cols-2 gap-6">
+      <div className="p-2 sm:p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
         {/* Red Corner */}
-        <div className="space-y-4">
-          <h2 className="text-xl font-bold text-red-500 text-center py-2 bg-red-500/20 rounded-lg">
+        <div className="space-y-2 sm:space-y-4">
+          <h2 className="text-base sm:text-xl font-bold text-red-500 text-center py-1.5 sm:py-2 bg-red-500/20 rounded-lg">
             SUDUT MERAH
           </h2>
 
@@ -154,7 +154,7 @@ export default function DewanPage({ params }: PageProps) {
           />
 
           {/* Violation Buttons */}
-          <div className="space-y-3">
+          <div className="space-y-2 sm:space-y-3">
             <DewanButton
               corner="red"
               violationType="binaan"
@@ -189,8 +189,8 @@ export default function DewanPage({ params }: PageProps) {
         </div>
 
         {/* Blue Corner */}
-        <div className="space-y-4">
-          <h2 className="text-xl font-bold text-blue-500 text-center py-2 bg-blue-500/20 rounded-lg">
+        <div className="space-y-2 sm:space-y-4">
+          <h2 className="text-base sm:text-xl font-bold text-blue-500 text-center py-1.5 sm:py-2 bg-blue-500/20 rounded-lg">
             SUDUT BIRU
           </h2>
 
@@ -203,7 +203,7 @@ export default function DewanPage({ params }: PageProps) {
           />
 
           {/* Violation Buttons */}
-          <div className="space-y-3">
+          <div className="space-y-2 sm:space-y-3">
             <DewanButton
               corner="blue"
               violationType="binaan"

@@ -96,17 +96,17 @@ export default function JuriPage({ params }: PageProps) {
       <Toaster position="top-center" richColors />
 
       {/* Header */}
-      <header className="p-4 border-b border-gray-800">
-        <div className="flex items-center gap-4">
+      <header className="p-2 sm:p-4 border-b border-gray-800">
+        <div className="flex items-center gap-2 sm:gap-4">
           <Link
             href="/admin"
-            className="p-2 hover:bg-gray-800 rounded-lg transition"
+            className="p-1.5 sm:p-2 hover:bg-gray-800 rounded-lg transition"
           >
-            <ArrowLeft className="w-6 h-6" />
+            <ArrowLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </Link>
           <div>
-            <h1 className="text-xl font-bold">Panel Juri</h1>
-            <p className="text-gray-400 text-sm">
+            <h1 className="text-lg sm:text-xl font-bold">Panel Juri</h1>
+            <p className="text-gray-400 text-xs sm:text-sm">
               {match.redCornerName} vs {match.blueCornerName}
             </p>
           </div>
@@ -114,12 +114,12 @@ export default function JuriPage({ params }: PageProps) {
       </header>
 
       {/* Score Display */}
-      <div className="p-4">
+      <div className="p-2 sm:p-4">
         <ScoreDisplay match={match} variant="compact" />
       </div>
 
       {/* Scoring Buttons Grid */}
-      <div className="flex-1 p-4 grid grid-cols-2 gap-4">
+      <div className="flex-1 p-2 sm:p-4 grid grid-cols-2 gap-2 sm:gap-4">
         <JuriButton
           corner="red"
           type="punch"
