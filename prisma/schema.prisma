@@ -41,3 +41,41 @@ model Match {
   // Match status
   status String @default("ongoing") // ongoing, finished
 }
+
+// Model untuk sesi penilaian Seni
+model SeniSession {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  participantName String
+  juryCount       Int      // Jumlah juri yang ditentukan admin
+  status          String   @default("ongoing") // ongoing, finished
+  
+  // Relasi ke penilaian dari masing-masing juri
+  scores SeniScore[]
+}
+
+// Model untuk penilaian per juri Seni
+model SeniScore {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  sessionId String
+  session   SeniSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  
+  juriNumber   Int      // Nomor juri (1-N)
+  currentJurus Int      @default(1)  // Jurus saat ini (1-14)
+  
+  // Array untuk menyimpan gerakan salah per jurus (JSON)
+  // Format: {"1": [false,true,false,...], "2": [...], ...}
+  wrongMovements String @default("{}")
+  
+  nilaiA  Float   @default(9.90)
+  nilaiB  Float?  // Nilai manual dari juri (0-0.1), null jika belum diisi
+  
+  isCompleted Boolean @default(false)
+  
+  @@unique([sessionId, juriNumber])
+}
