@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { supabase } from "@/lib/supabase";
 
 export interface SeniScore {
@@ -26,11 +26,16 @@ export interface SeniSession {
   scores: SeniScore[];
 }
 
-// Hook for single seni session with all scores
+// Polling interval for fallback (in ms)
+const POLLING_INTERVAL = 1000;
+
+// Hook for single seni session with all scores (with realtime + polling fallback)
 export function useSeniSession(sessionId: string) {
   const [session, setSession] = useState<SeniSession | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const pollingRef = useRef<NodeJS.Timeout | null>(null);
+  const isRealtimeConnected = useRef(false);
 
   const fetchSession = useCallback(async () => {
     try {
@@ -51,9 +56,17 @@ export function useSeniSession(sessionId: string) {
   useEffect(() => {
     fetchSession();
 
+    // Always run polling to ensure realtime updates work reliably
+    // Supabase realtime with filters may not always trigger correctly
+    pollingRef.current = setInterval(() => {
+      fetchSession();
+    }, POLLING_INTERVAL);
+
     if (!supabase) {
-      console.warn("Supabase client not available - realtime disabled");
-      return;
+      console.warn("Supabase client not available - using polling only");
+      return () => {
+        if (pollingRef.current) clearInterval(pollingRef.current);
+      };
     }
 
     // Subscribe to SeniSession changes
@@ -68,10 +81,15 @@ export function useSeniSession(sessionId: string) {
           filter: `id=eq.${sessionId}`,
         },
         () => {
+          isRealtimeConnected.current = true;
           fetchSession();
         }
       )
-      .subscribe();
+      .subscribe((status) => {
+        if (status === "SUBSCRIBED") {
+          isRealtimeConnected.current = true;
+        }
+      });
 
     // Subscribe to SeniScore changes for this session
     const scoresChannel = supabase
@@ -85,12 +103,18 @@ export function useSeniSession(sessionId: string) {
           filter: `sessionId=eq.${sessionId}`,
         },
         () => {
+          isRealtimeConnected.current = true;
           fetchSession();
         }
       )
-      .subscribe();
+      .subscribe((status) => {
+        if (status === "SUBSCRIBED") {
+          isRealtimeConnected.current = true;
+        }
+      });
 
     return () => {
+      if (pollingRef.current) clearInterval(pollingRef.current);
       if (supabase) {
         supabase.removeChannel(sessionChannel);
         supabase.removeChannel(scoresChannel);
@@ -111,6 +135,8 @@ export function useSeniSessions() {
   const [sessions, setSessions] = useState<SeniSession[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const pollingRef = useRef<NodeJS.Timeout | null>(null);
+  const isRealtimeConnected = useRef(false);
 
   const fetchSessions = useCallback(async () => {
     try {
@@ -131,9 +157,18 @@ export function useSeniSessions() {
   useEffect(() => {
     fetchSessions();
 
+    // Start polling as fallback
+    pollingRef.current = setInterval(() => {
+      if (!isRealtimeConnected.current) {
+        fetchSessions();
+      }
+    }, POLLING_INTERVAL * 2);
+
     if (!supabase) {
-      console.warn("Supabase client not available - realtime disabled");
-      return;
+      console.warn("Supabase client not available - using polling only");
+      return () => {
+        if (pollingRef.current) clearInterval(pollingRef.current);
+      };
     }
 
     // Subscribe to all SeniSession changes
@@ -147,12 +182,18 @@ export function useSeniSessions() {
           table: "SeniSession",
         },
         () => {
+          isRealtimeConnected.current = true;
           fetchSessions();
         }
       )
-      .subscribe();
+      .subscribe((status) => {
+        if (status === "SUBSCRIBED") {
+          isRealtimeConnected.current = true;
+        }
+      });
 
     return () => {
+      if (pollingRef.current) clearInterval(pollingRef.current);
       if (supabase) supabase.removeChannel(channel);
     };
   }, [fetchSessions]);
@@ -165,11 +206,13 @@ export function useSeniSessions() {
   return { sessions, loading, error, refetch };
 }
 
-// Hook for single jury score
+// Hook for single jury score (with realtime + polling fallback)
 export function useSeniScore(sessionId: string, juriNumber: number) {
   const [score, setScore] = useState<SeniScore | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const pollingRef = useRef<NodeJS.Timeout | null>(null);
+  const isRealtimeConnected = useRef(false);
 
   const fetchScore = useCallback(async () => {
     try {
@@ -190,9 +233,18 @@ export function useSeniScore(sessionId: string, juriNumber: number) {
   useEffect(() => {
     fetchScore();
 
+    // Start polling as fallback
+    pollingRef.current = setInterval(() => {
+      if (!isRealtimeConnected.current) {
+        fetchScore();
+      }
+    }, POLLING_INTERVAL);
+
     if (!supabase) {
-      console.warn("Supabase client not available - realtime disabled");
-      return;
+      console.warn("Supabase client not available - using polling only");
+      return () => {
+        if (pollingRef.current) clearInterval(pollingRef.current);
+      };
     }
 
     // Subscribe to SeniScore changes for this specific jury
@@ -207,15 +259,21 @@ export function useSeniScore(sessionId: string, juriNumber: number) {
           filter: `sessionId=eq.${sessionId}`,
         },
         (payload) => {
+          isRealtimeConnected.current = true;
           const newScore = payload.new as SeniScore;
           if (newScore && newScore.juriNumber === juriNumber) {
             setScore(newScore);
           }
         }
       )
-      .subscribe();
+      .subscribe((status) => {
+        if (status === "SUBSCRIBED") {
+          isRealtimeConnected.current = true;
+        }
+      });
 
     return () => {
+      if (pollingRef.current) clearInterval(pollingRef.current);
       if (supabase) supabase.removeChannel(channel);
     };
   }, [sessionId, juriNumber, fetchScore]);
