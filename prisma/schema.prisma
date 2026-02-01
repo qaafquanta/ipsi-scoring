@@ -1,0 +1,43 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Match {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  redCornerName  String
+  blueCornerName String
+  
+  // Scoring
+  redPunch  Int @default(0)
+  redKick   Int @default(0)
+  bluePunch Int @default(0)
+  blueKick  Int @default(0)
+  
+  // Violations - Red Corner
+  redBinaan     Int @default(0)
+  redTeguran    Int @default(0)
+  redPeringatan Int @default(0)
+  
+  // Violations - Blue Corner
+  blueBinaan     Int @default(0)
+  blueTeguran    Int @default(0)
+  bluePeringatan Int @default(0)
+  
+  // Fall verification
+  fallPendingVerification Boolean @default(false)
+  fallCorner              String? // 'red' atau 'blue'
+  
+  // Match status
+  status String @default("ongoing") // ongoing, finished
+}
